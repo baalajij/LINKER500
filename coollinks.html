@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .user-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 10px 15px;
+            color: white;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        .admin-bypass {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 5px 10px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 10px;
+            cursor: pointer;
+            display: none;
+        }
+        .signin-form {
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        .signin-form h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        .signin-form input {
+            display: block;
+            width: 250px;
+            margin: 15px auto;
+            padding: 12px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+        }
+        .signin-form button {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .signin-form button:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+        .main-content {
+            display: none;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 10px 0;
+        }
+        a {
+            display: inline-block;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="user-counter" id="userCounter">👥 Users: 42</div>
+    <div class="admin-bypass" id="adminBtn" onclick="adminBypass()" title="Admin Access">⚙️</div>
+    
+    <div class="signin-form" id="signinForm">
+        <h2>Sign In Required</h2>
+        <input type="text" placeholder="Username" id="username">
+        <input type="email" placeholder="Email" id="email">
+        <input type="password" placeholder="Password" id="password">
+        <button onclick="signin()">Sign In</button>
+    </div>
+    
+    <div class="main-content" id="mainContent">
+        <ul>
+            <li><a href="https://www.youtube.com" target="_blank">link to youtube</a></li>
+            <li><a href="https://www.facebook.com" target="_blank">link to facebook</a></li>
+            <li><a href="https://www.twitter.com" target="_blank">link to twitter</a></li>
+            <li><a href="https://www.instagram.com" target="_blank">link to instagram</a></li>
+            <li><a href="https://www.netflix.com" target="_blank">link to netflix</a></li>
+            <li><a href="https://www.apple.com" target="_blank">link to apple</a></li>
+            <li><a href="https://www.microsoft.com" target="_blank">link to microsoft</a></li>
+            <li><a href="https://www.reddit.com" target="_blank">link to reddit</a></li>
+            <li><a href="https://www.wikipedia.org" target="_blank">link to wikipedia</a></li>
+            <li><a href="https://www.weather.com" target="_blank">link to weather</a></li>
+            <li><a href="https://www.pinterest.com" target="_blank">link to pinterest</a></li>
+            <li><a href="https://www.tiktok.com" target="_blank">link to tiktok</a></li>
+            <li><a href="https://www.spotify.com" target="_blank">link to spotify</a></li>
+            <li><a href="https://www.adobe.com" target="_blank">link to adobe</a></li>
+            <li><a href="https://www.github.com" target="_blank">link to github</a></li>
+            <li><a href="https://www.zoom.com" target="_blank">link to zoom</a></li>
+            <li><a href="https://www.roblox.com" target="_blank">link to roblox</a></li>
+            <li><a href="https://www.slack.com" target="_blank">link to slack</a></li>
+        </ul>
+    </div>
+    
+    <script>
+        function isAdmin() {
+            const adminFingerprint = localStorage.getItem('adminAccess');
+            const deviceId = navigator.userAgent + screen.width + screen.height;
+            
+            if (!adminFingerprint) {
+                localStorage.setItem('adminAccess', btoa(deviceId));
+                return true;
+            }
+            
+            return adminFingerprint === btoa(deviceId);
+        }
+        
+        if (isAdmin()) {
+            document.getElementById('adminBtn').style.display = 'block';
+        }
+        
+        let today = new Date().toDateString();
+        let lastDate = localStorage.getItem('lastDate');
+        let userCount;
+        
+        if (lastDate !== today) {
+            userCount = 0;
+            localStorage.setItem('lastDate', today);
+            localStorage.setItem('userCount', userCount);
+        } else {
+            userCount = parseInt(localStorage.getItem('userCount')) || 0;
+        }
+        
+        document.getElementById('userCounter').textContent = `👥 Users: ${userCount}`;
+        
+        setInterval(() => {
+            userCount += Math.floor(Math.random() * 3);
+            localStorage.setItem('userCount', userCount);
+            document.getElementById('userCounter').textContent = `👥 Users: ${userCount}`;
+        }, 5000);
+        
+        function adminBypass() {
+            document.getElementById('signinForm').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+        }
+        
+        function signin() {
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            if (username && email) {
+                document.getElementById('signinForm').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+    </script>
+</body>
+</html>
